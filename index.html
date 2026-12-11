@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Tripoint Coffee &amp; Resto</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #111;
+  color: #eee;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  padding: 24px 20px 35px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0 28px;
+  border-bottom: 1px solid #303030;
+}
+
+.logo-area {
+  width: 65px;
+  height: 65px;
+  background: #242424;
+  border: 1px solid #444;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.logo-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-placeholder {
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 1px;
+  display: none;
+}
+
+.brand h2 {
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+.brand p {
+  color: #b69a6a;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.logo-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.upload-label {
+  display: inline-block;
+  color: #999;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.upload-label:hover {
+  color: #b69a6a;
+}
+
+.reset-logo {
+  background: none;
+  border: none;
+  color: #777;
+  font-size: 10px;
+  cursor: pointer;
+  display: none;
+}
+
+.reset-logo:hover {
+  color: #d97777;
+}
+
+#logoUpload {
+  display: none;
+}
+
+/* INTRO */
+
+.intro {
+  padding: 35px 0 25px;
+}
+
+.intro small {
+  color: #b69a6a;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+.intro h1 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.intro p {
+  font-size: 13px;
+  color: #999;
+}
+
+/* WIFI */
+
+.wifi-card {
+  background: #1d1d1d;
+  border: 1px solid #333;
+  border-radius: 9px;
+  padding: 22px;
+  margin-bottom: 38px;
+}
+
+.wifi-title {
+  color: #b69a6a;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.password-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.password {
+  font-size: 20px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  background: transparent;
+  color: #b69a6a;
+  border: 1px solid #555;
+  padding: 9px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.copy:hover {
+  border-color: #b69a6a;
+}
+
+.copy-main {
+  background: #b69a6a;
+  color: #111;
+  border: none;
+  border-radius: 5px;
+  width: 100%;
+  padding: 13px;
+  margin-top: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.copy-main:hover {
+  opacity: 0.9;
+}
+
+/* SECTION */
+
+.section {
+  margin-bottom: 38px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  font-size: 20px;
+}
+
+.section-heading span {
+  font-size: 11px;
+  color: #b69a6a;
+  letter-spacing: 1px;
+}
+
+/* MENU CATEGORY GRID */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.menu-item {
+  background: #1d1d1d;
+  border: 1px solid #333;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.menu-item:hover {
+  border-color: #b69a6a;
+}
+
+.menu-item.active {
+  border-color: #b69a6a;
+  box-shadow: 0 0 0 1px #b69a6a inset;
+}
+
+.menu-item.wide {
+  grid-column: span 2;
+}
+
+.menu-item img {
+  width: 100%;
+  height: 115px;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-item.wide img {
+  height: 105px;
+}
+
+.menu-info {
+  padding: 11px 12px;
+}
+
+.menu-info h3 {
+  font-size: 14px;
+  margin-bottom: 3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-info h3 span {
+  font-size: 10px;
+  color: #b69a6a;
+  font-weight: normal;
+}
+
+.menu-info p {
+  color: #999;
+  font-size: 11px;
+}
+
+/* MENU CONTROLS */
+
+.menu-search {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 11px 13px;
+  color: #eee;
+  font-size: 13px;
+  margin-bottom: 12px;
+  outline: none;
+}
+
+.menu-search::placeholder {
+  color: #777;
+}
+
+.menu-search:focus {
+  border-color: #b69a6a;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 18px;
+  scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  flex-shrink: 0;
+  background: #1d1d1d;
+  color: #bbb;
+  border: 1px solid #333;
+  border-radius: 20px;
+  padding: 7px 13px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  border-color: #666;
+  color: #eee;
+}
+
+.tab-btn.active {
+  background: #b69a6a;
+  color: #111;
+  border-color: #b69a6a;
+  font-weight: bold;
+}
+
+/* MENU LIST */
+
+.menu-group {
+  margin-bottom: 24px;
+}
+
+.menu-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #2c2c2c;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.menu-group-header h3 {
+  font-size: 15px;
+  color: #b69a6a;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.menu-group-header span {
+  font-size: 11px;
+  color: #777;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 7px;
+  padding: 12px 14px;
+}
+
+.menu-row-name {
+  font-size: 13px;
+  font-weight: bold;
+  color: #eee;
+}
+
+.menu-row-meta {
+  font-size: 10px;
+  color: #777;
+  margin-top: 2px;
+}
+
+.menu-row-price {
+  font-size: 13px;
+  font-weight: bold;
+  color: #b69a6a;
+  white-space: nowrap;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 28px 16px;
+  background: #1a1a1a;
+  border: 1px dashed #333;
+  border-radius: 8px;
+  color: #888;
+  font-size: 12px;
+}
+
+/* RESERVATION & REVIEW */
+
+.reservation,
+.review-card {
+  background: #24211c;
+  border: 1px solid #594a34;
+  padding: 22px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.review-card {
+  background: #1d1d1d;
+  border-color: #333;
+  margin-bottom: 35px;
+}
+
+.reservation h2,
+.review-card h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.reservation p,
+.review-card p {
+  color: #aaa;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.wa-button,
+.review-button {
+  display: block;
+  text-align: center;
+  background: #b69a6a;
+  color: #111;
+  padding: 13px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  transition: opacity 0.2s;
+}
+
+.review-button {
+  background: transparent;
+  color: #b69a6a;
+  border: 1px solid #b69a6a;
+}
+
+.wa-button:hover,
+.review-button:hover {
+  opacity: 0.9;
+}
+
+/* FOOTER */
+
+.footer {
+  border-top: 1px solid #333;
+  padding-top: 25px;
+  text-align: center;
+}
+
+.footer h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.footer p {
+  color: #888;
+  font-size: 11px;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.socials a {
+  border: 1px solid #444;
+  border-radius: 5px;
+  padding: 9px 13px;
+  color: #c5a879;
+  font-size: 11px;
+  transition: border-color 0.2s;
+}
+
+.socials a:hover {
+  border-color: #b69a6a;
+}
+
+.copyright {
+  color: #666;
+  font-size: 10px;
+  margin-top: 20px;
+}
+
+/* TOAST */
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #b69a6a;
+  color: #111;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 99;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media(max-width:350px) {
+  .password {
+    font-size: 16px;
+  }
+  .menu-grid {
+    gap: 9px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER / LOGO -->
+
+<header class="header">
+
+  <div class="logo-area">
+    <span class="logo-placeholder" id="logoPlaceholder">
+      LOGO
+    </span>
+    <img id="logoPreview" src="GRAND%20OPENIG.png" alt="Logo Tripoint">
+  </div>
+
+  <div class="brand">
+    <h2>TRIPOINT</h2>
+    <p>COFFEE &amp; RESTO</p>
+
+    <div class="logo-actions">
+      <label class="upload-label" for="logoUpload">
+        + Upload Logo
+      </label>
+      <button type="button" class="reset-logo" id="resetLogoBtn" onclick="resetLogo()">
+        Reset
+      </button>
+    </div>
+    <input type="file" id="logoUpload" accept="image/*">
+  </div>
+
+</header>
+
+<!-- INTRO -->
+
+<section class="intro">
+  <small>WELCOME TO TRIPOINT</small>
+  <h1>Good food, good mood.</h1>
+  <p>
+    Enjoy your favorite food and coffee.
+    Stay connected with us.
+  </p>
+</section>
+
+<!-- WIFI -->
+
+<section class="wifi-card">
+
+  <div class="wifi-title">GUEST WI-FI</div>
+
+  <div class="password-row">
+    <div class="password" id="wifiPassword">
+      Tripoint123
+    </div>
+
+    <button type="button" class="copy" onclick="copyWiFi()">
+      COPY
+    </button>
+  </div>
+
+  <button type="button" class="copy-main" onclick="copyWiFi()">
+    COPY WIFI PASSWORD
+  </button>
+
+</section>
+
+<!-- MENU -->
+
+<section class="section" id="menuSection">
+
+  <div class="section-heading">
+    <h2>Our Menu</h2>
+    <span id="menuCountLabel">57 ITEMS</span>
+  </div>
+
+  <div class="menu-grid" id="categoryGrid">
+
+    <button type="button" class="menu-item" data-category="Coffee" onclick="jumpToCategory('Coffee')">
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Coffee">
+      <div class="menu-info">
+        <h3>Coffee <span>17</span></h3>
+        <p>Start Rp12.000</p>
+      </div>
+    </button>
+
+    <button type="button" class="menu-item" data-category="Non Coffee" onclick="jumpToCategory('Non Coffee')">
+      <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600" alt="Non Coffee">
+      <div class="menu-info">
+        <h3>Non Coffee <span>20</span></h3>
+        <p>Start Rp5.000</p>
+      </div>
+    </button>
+
+    <button type="button" class="menu-item" data-category="Main Course" onclick="jumpToCategory('Main Course')">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600" alt="Main Course">
+      <div class="menu-info">
+        <h3>Main Course <span>12</span></h3>
+        <p>Start Rp5.000</p>
+      </div>
+    </button>
+
+    <button type="button" class="menu-item" data-category="Dessert" onclick="jumpToCategory('Dessert')">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Dessert">
+      <div class="menu-info">
+        <h3>Dessert <span>3</span></h3>
+        <p>Start Rp15.000</p>
+      </div>
+    </button>
+
+    <button type="button" class="menu-item wide" data-category="Snack" onclick="jumpToCategory('Snack')">
+      <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=600" alt="Snack">
+      <div class="menu-info">
+        <h3>Snack <span>5</span></h3>
+        <p>Crispy bites &bull; Start Rp3.000</p>
+      </div>
+    </button>
+
+  </div>
+
+  <div id="menuListAnchor">
+    <input
+      type="search"
+      id="menuSearch"
+      class="menu-search"
+      placeholder="Cari menu (contoh: Latte, Iga, Matcha...)"
+      oninput="renderMenu()"
+    >
+
+    <div class="category-tabs" id="categoryTabs"></div>
+
+    <div id="menuContainer"></div>
+  </div>
+
+</section>
+
+<!-- RESERVATION -->
+
+<section class="reservation">
+
+  <h2>Book Your Table</h2>
+
+  <p>
+    Planning to visit us?
+    Contact our team for table reservations.
+  </p>
+
+  <a class="wa-button" id="waLink"
+    href="https://wa.me/6287813697096?text=Halo%20Tripoint%20Coffee%20%26%20Resto%2C%20saya%20ingin%20reservasi%20meja."
+    target="_blank"
+    rel="noopener noreferrer">
+    WHATSAPP RESERVATION
+  </a>
+
+</section>
+
+<!-- REVIEW -->
+
+<section class="review-card">
+
+  <h2>Share Your Review</h2>
+
+  <p>
+    Enjoyed your visit at Tripoint?
+    Leave your feedback or review via our Google Form.
+  </p>
+
+  <a class="review-button"
+    href="https://forms.gle/xDkFq7qFWQbMH5DD7"
+    target="_blank"
+    rel="noopener noreferrer">
+    GOOGLE FORM REVIEW
+  </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  <h3>Follow Our Journey</h3>
+
+  <p>
+    Find us on social media and stay updated
+    with our latest news and promotions.
+  </p>
+
+  <div class="socials">
+
+    <a href="https://www.instagram.com/tripointcoffeeandresto?avpt=M2NnbDIyZzg5OWJr" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.tiktok.com/@tripoint.coffe.an?_r=1&amp;_t=ZS-9C8GaTRY1ru" target="_blank" rel="noopener noreferrer">TikTok</a>
+    <a href="https://www.facebook.com/share/1E8UQBRh6n/" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a href="https://wa.me/6287813697096" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+
+  </div>
+
+  <div class="copyright">
+    &copy; 2026 TRIPOINT COFFEE &amp; RESTO
+    <br>All Rights Reserved.
+  </div>
+
+</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// PASSWORD WIFI
+const passwordWiFi = "Tripoint123";
+document.getElementById("wifiPassword").textContent = passwordWiFi;
+
+// DATA MENU TERSINKRONISASI DARI ACCURATE (Per 09 Des 2026)
+const MENU_CATEGORIES = [
+  "Coffee",
+  "Non Coffee",
+  "Main Course",
+  "Dessert",
+  "Snack"
+];
+
+const MENU_DATA = [
+  // 1. COFFEE (17)
+  { code: "102821", name: "Triple Berry Americano", category: "Coffee", price: 27000 },
+  { code: "102829", name: "Ice Caffe Latte", category: "Coffee", price: 25000 },
+  { code: "103106", name: "Espresso Double", category: "Coffee", price: 19000 },
+  { code: "102841", name: "Kopsus Gula Aren", category: "Coffee", price: 29000 },
+  { code: "103059", name: "Orange Americano", category: "Coffee", price: 27000 },
+  { code: "102825", name: "Hot Caffe Latte", category: "Coffee", price: 23000 },
+  { code: "102844", name: "Butterscotch Sea Salt Latte", category: "Coffee", price: 29000 },
+  { code: "103060", name: "Ice Caramel Latte", category: "Coffee", price: 27000 },
+  { code: "103061", name: "Ice Spanish Latte", category: "Coffee", price: 27000 },
+  { code: "102870", name: "Hot Americano", category: "Coffee", price: 20000 },
+  { code: "102872", name: "Hot Cappucino", category: "Coffee", price: 23000 },
+  { code: "102874", name: "Ice Cappucino", category: "Coffee", price: 27000 },
+  { code: "102799", name: "Ice Americano", category: "Coffee", price: 22000 },
+  { code: "102822", name: "Peach Americano", category: "Coffee", price: 27000 },
+  { code: "103096", name: "Hot Tubruk", category: "Coffee", price: 12000 },
+  { code: "103099", name: "Ice Black Bitter", category: "Coffee", price: 21000 },
+  { code: "102832", name: "Coffe Filter", category: "Coffee", price: 30000 },
+
+  // 2. NON COFFEE (20)
+  { code: "102838", name: "Chocolate Signature", category: "Non Coffee", price: 25000 },
+  { code: "103103", name: "Air Mineral", category: "Non Coffee", price: 5000 },
+  { code: "103105", name: "Es Jeruk", category: "Non Coffee", price: 12000 },
+  { code: "102839", name: "Oat Mattcha Latte", category: "Non Coffee", price: 27000 },
+  { code: "102860", name: "Jus Semangka", category: "Non Coffee", price: 17000 },
+  { code: "103062", name: "Creamy Mattcha Latte Ice", category: "Non Coffee", price: 25000 },
+  { code: "102863", name: "Jus Mangga", category: "Non Coffee", price: 17000 },
+  { code: "102835", name: "Hot Matcha Latte", category: "Non Coffee", price: 23000 },
+  { code: "103064", name: "Red Velvet Cloud", category: "Non Coffee", price: 25000 },
+  { code: "102867", name: "Jus Jeruk", category: "Non Coffee", price: 17000 },
+  { code: "102877", name: "Ice Mattcha Latte", category: "Non Coffee", price: 25000 },
+  { code: "102925", name: "Jus Alpukat", category: "Non Coffee", price: 17000 },
+  { code: "102880", name: "Jus Buah Naga", category: "Non Coffee", price: 17000 },
+  { code: "103026", name: "Ocean Blue", category: "Non Coffee", price: 20000 },
+  { code: "102884", name: "Es Teh", category: "Non Coffee", price: 10000 },
+  { code: "102886", name: "Lemon Ice Tea", category: "Non Coffee", price: 15000 },
+  { code: "103089", name: "Coco Berry", category: "Non Coffee", price: 17000 },
+  { code: "103090", name: "Sparkling Lemonade", category: "Non Coffee", price: 23000 },
+  { code: "103092", name: "Orange Squash", category: "Non Coffee", price: 20000 },
+  { code: "102834", name: "Hot Chocolate", category: "Non Coffee", price: 23000 },
+
+  // 3. MAIN COURSE (12)
+  { code: "103048", name: "Sate Daging", category: "Main Course", price: 29000 },
+  { code: "102970", name: "Chicken Rice Bowl", category: "Main Course", price: 29000 },
+  { code: "102965", name: "Ikan Nila Goreng", category: "Main Course", price: 27000 },
+  { code: "103056", name: "Sup Ayam", category: "Main Course", price: 33000 },
+  { code: "103053", name: "Mie Laksa", category: "Main Course", price: 29000 },
+  { code: "102914", name: "Iga Bakar", category: "Main Course", price: 39000 },
+  { code: "103020", name: "Sop Iga", category: "Main Course", price: 37000 },
+  { code: "102960", name: "Beef Black Pepper", category: "Main Course", price: 35000 },
+  { code: "102801", name: "Nasi Putih / Nasi Goreng", category: "Main Course", price: 5000 },
+  { code: "103022", name: "Nasi Bejek", category: "Main Course", price: 17000 },
+  { code: "103023", name: "Ayam Bakar", category: "Main Course", price: 29000 },
+  { code: "102900", name: "Nasi Goreng Kampung", category: "Main Course", price: 25000 },
+
+  // 4. DESSERT (3)
+  { code: "102968", name: "Pancake Ice Cream", category: "Dessert", price: 23000 },
+  { code: "103055", name: "Tiramissu Cake", category: "Dessert", price: 17000 },
+  { code: "103025", name: "Mango Pudding", category: "Dessert", price: 15000 },
+
+  // 5. SNACK (5)
+  { code: "103101", name: "Mix Plater", category: "Snack", price: 23000 },
+  { code: "103104", name: "Kerupuk Tripoint", category: "Snack", price: 3000 },
+  { code: "102955", name: "Tempe Mendoan", category: "Snack", price: 17000 },
+  { code: "102948", name: "Mozarella Stick", category: "Snack", price: 19000 },
+  { code: "102939", name: "French Fries", category: "Snack", price: 15000 }
+];
+
+let activeCategory = "All";
+let toastTimer = null;
+
+function formatRupiah(amount) {
+  return "Rp" + Number(amount).toLocaleString("id-ID");
+}
+
+function getCategorySlug(category) {
+  return "group-" + category.toLowerCase().replace(/\s+/g, "-");
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2200);
+}
+
+// COPY PASSWORD
+async function copyWiFi() {
+  try {
+    await navigator.clipboard.writeText(passwordWiFi);
+    showToast("Password Wi-Fi disalin: " + passwordWiFi);
+  } catch (error) {
+    showToast("Password Wi-Fi: " + passwordWiFi);
+  }
+}
+
+// RENDER TABS
+function renderTabs() {
+  const tabsEl = document.getElementById("categoryTabs");
+  const allTabs = ["All", ...MENU_CATEGORIES];
+
+  tabsEl.innerHTML = "";
+  allTabs.forEach((cat) => {
+    const count = cat === "All"
+      ? MENU_DATA.length
+      : MENU_DATA.filter((item) => item.category === cat).length;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tab-btn" + (activeCategory === cat ? " active" : "");
+    btn.textContent = (cat === "All" ? "Semua" : cat) + " (" + count + ")";
+    btn.onclick = () => selectCategory(cat, false);
+    tabsEl.appendChild(btn);
+  });
+
+  document.querySelectorAll("#categoryGrid .menu-item").forEach((card) => {
+    card.classList.toggle("active", card.dataset.category === activeCategory);
+  });
+}
+
+function jumpToCategory(category) {
+  activeCategory = "All";
+  document.getElementById("menuSearch").value = "";
+  renderTabs();
+  renderMenu();
+
+  const target = document.getElementById(getCategorySlug(category));
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function selectCategory(category, shouldScroll) {
+  activeCategory = (activeCategory === category && shouldScroll) ? "All" : category;
+  renderTabs();
+  renderMenu();
+
+  if (shouldScroll) {
+    document.getElementById("menuListAnchor").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+}
+
+// RENDER MENU LIST
+function renderMenu() {
+  const container = document.getElementById("menuContainer");
+  const query = document.getElementById("menuSearch").value.trim().toLowerCase();
+
+  const filtered = MENU_DATA.filter((item) => {
+    const matchCategory = activeCategory === "All" || item.category === activeCategory;
+    const matchQuery = !query || item.name.toLowerCase().includes(query);
+    return matchCategory && matchQuery;
+  });
+
+  document.getElementById("menuCountLabel").textContent = filtered.length + " ITEMS";
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state">Menu tidak ditemukan. Coba kata kunci lain.</div>';
+    return;
+  }
+
+  const categoriesToShow = activeCategory === "All"
+    ? MENU_CATEGORIES
+    : [activeCategory];
+
+  container.innerHTML = "";
+
+  categoriesToShow.forEach((cat) => {
+    const items = filtered.filter((item) => item.category === cat);
+    if (items.length === 0) return;
+
+    const categoryNumber = MENU_CATEGORIES.indexOf(cat) + 1;
+    const group = document.createElement("div");
+    group.className = "menu-group";
+    group.id = getCategorySlug(cat);
+
+    const header = document.createElement("div");
+    header.className = "menu-group-header";
+
+    const title = document.createElement("h3");
+    title.textContent = categoryNumber + ". " + cat;
+
+    const countSpan = document.createElement("span");
+    countSpan.textContent = items.length + " menu";
+
+    header.appendChild(title);
+    header.appendChild(countSpan);
+
+    const list = document.createElement("div");
+    list.className = "menu-list";
+
+    items.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "menu-row";
+
+      const left = document.createElement("div");
+      const nameEl = document.createElement("div");
+      nameEl.className = "menu-row-name";
+      nameEl.textContent = item.name;
+
+      const metaEl = document.createElement("div");
+      metaEl.className = "menu-row-meta";
+      metaEl.textContent = item.category;
+
+      left.appendChild(nameEl);
+      left.appendChild(metaEl);
+
+      const priceEl = document.createElement("div");
+      priceEl.className = "menu-row-price";
+      priceEl.textContent = formatRupiah(item.price);
+
+      row.appendChild(left);
+      row.appendChild(priceEl);
+      list.appendChild(row);
+    });
+
+    group.appendChild(header);
+    group.appendChild(list);
+    container.appendChild(group);
+  });
+}
+
+// LOGO UPLOAD + PERSISTENCE
+const DEFAULT_LOGO_CANDIDATES = [
+  "GRAND%20OPENIG.png",
+  "GRAND%20OPENIG.PNG",
+  "GRAND%20OPENING.png",
+  "GRAND%20OPENING.PNG"
+];
+const LOGO_STORAGE_KEY = "tripoint_custom_logo";
+
+function showLogoImage() {
+  const preview = document.getElementById("logoPreview");
+  const placeholder = document.getElementById("logoPlaceholder");
+  preview.style.display = "block";
+  placeholder.style.display = "none";
+}
+
+function showLogoPlaceholder() {
+  const preview = document.getElementById("logoPreview");
+  const placeholder = document.getElementById("logoPlaceholder");
+  preview.style.display = "none";
+  placeholder.style.display = "block";
+}
+
+function loadDefaultLogo(index = 0) {
+  const preview = document.getElementById("logoPreview");
+  const resetBtn = document.getElementById("resetLogoBtn");
+  resetBtn.style.display = "none";
+
+  if (index >= DEFAULT_LOGO_CANDIDATES.length) {
+    preview.onload = null;
+    preview.onerror = null;
+    preview.removeAttribute("src");
+    showLogoPlaceholder();
+    return;
+  }
+
+  preview.onload = showLogoImage;
+  preview.onerror = function() {
+    loadDefaultLogo(index + 1);
+  };
+  preview.src = DEFAULT_LOGO_CANDIDATES[index];
+
+  if (preview.complete && preview.naturalWidth > 0) {
+    showLogoImage();
+  }
+}
+
+function applyCustomLogo(dataUrl) {
+  const preview = document.getElementById("logoPreview");
+  const resetBtn = document.getElementById("resetLogoBtn");
+
+  preview.onload = function() {
+    showLogoImage();
+    resetBtn.style.display = "inline-block";
+  };
+  preview.onerror = function() {
+    localStorage.removeItem(LOGO_STORAGE_KEY);
+    loadDefaultLogo(0);
+  };
+  preview.src = dataUrl;
+
+  if (preview.complete && preview.naturalWidth > 0) {
+    showLogoImage();
+    resetBtn.style.display = "inline-block";
+  }
+}
+
+function resetLogo() {
+  localStorage.removeItem(LOGO_STORAGE_KEY);
+  document.getElementById("logoUpload").value = "";
+  loadDefaultLogo(0);
+  showToast("Logo dikembalikan ke default");
+}
+
+document.getElementById("logoUpload").addEventListener("change", function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const isImageByType = file.type && file.type.startsWith("image/");
+  const isImageByExt = /\.(png|jpe?g|gif|webp|svg|bmp|ico)$/i.test(file.name || "");
+  if (!isImageByType && !isImageByExt) {
+    showToast("Silakan pilih file gambar.");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const dataUrl = e.target.result;
+    applyCustomLogo(dataUrl);
+    try {
+      localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
+    } catch (err) {
+      // Abaikan jika ukuran gambar melebihi kuota localStorage
+    }
+    showToast("Logo berhasil diperbarui");
+  };
+  reader.onerror = function() {
+    showToast("Gagal membaca file gambar.");
+  };
+  reader.readAsDataURL(file);
+});
+
+// INIT
+const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+if (savedLogo) {
+  applyCustomLogo(savedLogo);
+} else {
+  const logoEl = document.getElementById("logoPreview");
+  if (logoEl.complete && logoEl.naturalWidth > 0) {
+    showLogoImage();
+  } else {
+    loadDefaultLogo(0);
+  }
+}
+renderTabs();
+renderMenu();
+</script>
+
+</body>
+</html>
