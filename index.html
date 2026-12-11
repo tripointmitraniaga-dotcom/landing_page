@@ -84,41 +84,6 @@ a {
   letter-spacing: 3px;
 }
 
-.logo-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 5px;
-}
-
-.upload-label {
-  display: inline-block;
-  color: #999;
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.upload-label:hover {
-  color: #b69a6a;
-}
-
-.reset-logo {
-  background: none;
-  border: none;
-  color: #777;
-  font-size: 10px;
-  cursor: pointer;
-  display: none;
-}
-
-.reset-logo:hover {
-  color: #d97777;
-}
-
-#logoUpload {
-  display: none;
-}
-
 /* INTRO */
 
 .intro {
@@ -571,22 +536,16 @@ a {
     <span class="logo-placeholder" id="logoPlaceholder">
       LOGO
     </span>
-    <img id="logoPreview" src="GRAND%20OPENIG.png" alt="Logo Tripoint">
+    <img
+      id="logoPreview"
+      src="https://raw.githubusercontent.com/tripointmitraniaga-dotcom/landing_page/main/GRAND%20OPENIG.png"
+      alt="Logo Tripoint"
+    >
   </div>
 
   <div class="brand">
     <h2>TRIPOINT</h2>
     <p>COFFEE &amp; RESTO</p>
-
-    <div class="logo-actions">
-      <label class="upload-label" for="logoUpload">
-        + Upload Logo
-      </label>
-      <button type="button" class="reset-logo" id="resetLogoBtn" onclick="resetLogo()">
-        Reset
-      </button>
-    </div>
-    <input type="file" id="logoUpload" accept="image/*">
   </div>
 
 </header>
@@ -1006,120 +965,40 @@ function renderMenu() {
   });
 }
 
-// LOGO UPLOAD + PERSISTENCE
-const DEFAULT_LOGO_CANDIDATES = [
-  "GRAND%20OPENIG.png",
-  "GRAND%20OPENIG.PNG",
-  "GRAND%20OPENING.png",
-  "GRAND%20OPENING.PNG"
+// LOGO FALLBACK
+const LOGO_CANDIDATES = [
+  "https://raw.githubusercontent.com/tripointmitraniaga-dotcom/landing_page/main/GRAND%20OPENIG.png",
+  "GRAND%20OPENIG.png"
 ];
-const LOGO_STORAGE_KEY = "tripoint_custom_logo";
 
-function showLogoImage() {
+function initLogo() {
   const preview = document.getElementById("logoPreview");
   const placeholder = document.getElementById("logoPlaceholder");
-  preview.style.display = "block";
-  placeholder.style.display = "none";
-}
-
-function showLogoPlaceholder() {
-  const preview = document.getElementById("logoPreview");
-  const placeholder = document.getElementById("logoPlaceholder");
-  preview.style.display = "none";
-  placeholder.style.display = "block";
-}
-
-function loadDefaultLogo(index = 0) {
-  const preview = document.getElementById("logoPreview");
-  const resetBtn = document.getElementById("resetLogoBtn");
-  resetBtn.style.display = "none";
-
-  if (index >= DEFAULT_LOGO_CANDIDATES.length) {
-    preview.onload = null;
-    preview.onerror = null;
-    preview.removeAttribute("src");
-    showLogoPlaceholder();
-    return;
-  }
-
-  preview.onload = showLogoImage;
-  preview.onerror = function() {
-    loadDefaultLogo(index + 1);
-  };
-  preview.src = DEFAULT_LOGO_CANDIDATES[index];
-
-  if (preview.complete && preview.naturalWidth > 0) {
-    showLogoImage();
-  }
-}
-
-function applyCustomLogo(dataUrl) {
-  const preview = document.getElementById("logoPreview");
-  const resetBtn = document.getElementById("resetLogoBtn");
+  let candidateIndex = 0;
 
   preview.onload = function() {
-    showLogoImage();
-    resetBtn.style.display = "inline-block";
+    preview.style.display = "block";
+    placeholder.style.display = "none";
   };
+
   preview.onerror = function() {
-    localStorage.removeItem(LOGO_STORAGE_KEY);
-    loadDefaultLogo(0);
-  };
-  preview.src = dataUrl;
-
-  if (preview.complete && preview.naturalWidth > 0) {
-    showLogoImage();
-    resetBtn.style.display = "inline-block";
-  }
-}
-
-function resetLogo() {
-  localStorage.removeItem(LOGO_STORAGE_KEY);
-  document.getElementById("logoUpload").value = "";
-  loadDefaultLogo(0);
-  showToast("Logo dikembalikan ke default");
-}
-
-document.getElementById("logoUpload").addEventListener("change", function(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const isImageByType = file.type && file.type.startsWith("image/");
-  const isImageByExt = /\.(png|jpe?g|gif|webp|svg|bmp|ico)$/i.test(file.name || "");
-  if (!isImageByType && !isImageByExt) {
-    showToast("Silakan pilih file gambar.");
-    return;
-  }
-
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    const dataUrl = e.target.result;
-    applyCustomLogo(dataUrl);
-    try {
-      localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
-    } catch (err) {
-      // Abaikan jika ukuran gambar melebihi kuota localStorage
+    candidateIndex += 1;
+    if (candidateIndex < LOGO_CANDIDATES.length) {
+      preview.src = LOGO_CANDIDATES[candidateIndex];
+      return;
     }
-    showToast("Logo berhasil diperbarui");
+    preview.onerror = null;
+    preview.style.display = "none";
+    placeholder.style.display = "block";
   };
-  reader.onerror = function() {
-    showToast("Gagal membaca file gambar.");
-  };
-  reader.readAsDataURL(file);
-});
+
+  if (preview.complete && preview.naturalWidth === 0) {
+    preview.onerror();
+  }
+}
 
 // INIT
-const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
-if (savedLogo) {
-  applyCustomLogo(savedLogo);
-} else {
-  const logoEl = document.getElementById("logoPreview");
-  if (logoEl.complete && logoEl.naturalWidth > 0) {
-    showLogoImage();
-  } else {
-    loadDefaultLogo(0);
-  }
-}
+initLogo();
 renderTabs();
 renderMenu();
 </script>
