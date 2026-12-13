@@ -112,11 +112,34 @@ a {
   margin-bottom: 15px;
 }
 
+.wifi-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #2c2c2c;
+}
+
+.wifi-label {
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.wifi-ssid {
+  font-size: 15px;
+  font-weight: bold;
+  color: #eee;
+}
+
 .password-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  margin-top: 4px;
 }
 
 .password {
@@ -553,9 +576,16 @@ a {
 
   <div class="wifi-title">GUEST WI-FI</div>
 
+  <div class="wifi-meta">
+    <span class="wifi-label">WI-FI NAME</span>
+    <span class="wifi-ssid" id="wifiSsid">TRIPOINT 1</span>
+  </div>
+
+  <div class="wifi-label">PASSWORD</div>
+
   <div class="password-row">
     <div class="password" id="wifiPassword">
-      Tripoint123
+      tripoint2026
     </div>
 
     <button type="button" class="copy" onclick="copyWiFi()">
@@ -710,8 +740,10 @@ a {
 <div class="toast" id="toast"></div>
 
 <script>
-// PASSWORD WIFI
-const passwordWiFi = "Tripoint2026";
+// WI-FI
+const wifiSsid = "TRIPOINT 1";
+const passwordWiFi = "tripoint2026";
+document.getElementById("wifiSsid").textContent = wifiSsid;
 document.getElementById("wifiPassword").textContent = passwordWiFi;
 
 // DATA MENU TERSINKRONISASI DARI ACCURATE (Per 09 Des 2026)
